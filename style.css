@@ -1,0 +1,862 @@
+/* ===========================
+   GOOGLE FONT
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow-x:hidden;
+    padding:20px;
+
+    background:linear-gradient(
+    -45deg,
+    #4f46e5,
+    #2563eb,
+    #06b6d4,
+    #8b5cf6);
+
+    background-size:400% 400%;
+
+    animation:gradient 12s ease infinite;
+}
+
+/* ===========================
+   ANIMATED BACKGROUND
+=========================== */
+
+@keyframes gradient{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+/* Blur Circle */
+
+body::before{
+
+content:"";
+
+position:absolute;
+
+width:300px;
+height:300px;
+
+background:#ffffff40;
+
+border-radius:50%;
+
+top:-120px;
+left:-100px;
+
+filter:blur(90px);
+
+z-index:-1;
+
+}
+
+body::after{
+
+content:"";
+
+position:absolute;
+
+width:350px;
+height:350px;
+
+background:#00ffe740;
+
+border-radius:50%;
+
+bottom:-150px;
+right:-120px;
+
+filter:blur(100px);
+
+z-index:-1;
+
+}
+
+/* ===========================
+   MAIN CARD
+=========================== */
+
+.container{
+
+width:100%;
+
+max-width:560px;
+
+padding:35px;
+
+background:rgba(255,255,255,.15);
+
+backdrop-filter:blur(22px);
+
+border:1px solid rgba(255,255,255,.2);
+
+border-radius:28px;
+
+box-shadow:
+
+0 20px 45px rgba(0,0,0,.25),
+
+inset 0 0 25px rgba(255,255,255,.08);
+
+animation:popup .8s;
+
+}
+
+/* ===========================
+   POPUP
+=========================== */
+
+@keyframes popup{
+
+from{
+
+opacity:0;
+
+transform:scale(.9);
+
+}
+
+to{
+
+opacity:1;
+
+transform:scale(1);
+
+}
+
+}
+
+/* ===========================
+   TITLE
+=========================== */
+
+h1{
+
+text-align:center;
+
+font-size:38px;
+
+font-weight:700;
+
+color:#fff;
+
+margin-bottom:30px;
+
+letter-spacing:1px;
+
+text-shadow:
+
+0 0 20px rgba(255,255,255,.3);
+
+}
+
+/* ===========================
+   INPUT AREA
+=========================== */
+
+.input-box{
+
+display:flex;
+
+gap:14px;
+
+margin-bottom:28px;
+
+}
+
+.input-box input{
+
+flex:1;
+
+padding:17px 18px;
+
+border:none;
+
+outline:none;
+
+border-radius:16px;
+
+background:rgba(255,255,255,.92);
+
+font-size:16px;
+
+transition:.35s;
+
+}
+
+.input-box input::placeholder{
+
+color:#666;
+
+}
+
+.input-box input:focus{
+
+transform:scale(1.02);
+
+box-shadow:
+
+0 0 18px #00e5ff;
+
+}
+
+/* ===========================
+   ADD BUTTON
+=========================== */
+
+.input-box button{
+
+padding:16px 24px;
+
+border:none;
+
+border-radius:16px;
+
+font-size:15px;
+
+font-weight:600;
+
+cursor:pointer;
+
+color:#fff;
+
+background:linear-gradient(
+45deg,
+#22c55e,
+#16a34a);
+
+transition:.35s;
+
+}
+
+.input-box button:hover{
+
+transform:translateY(-4px);
+
+box-shadow:
+
+0 10px 25px rgba(0,255,100,.4);
+
+}
+
+.input-box button:active{
+
+transform:scale(.95);
+
+}
+
+/* ===================================================
+   TASK LIST
+=================================================== */
+
+ul{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+/* ===================================================
+   TASK CARD
+=================================================== */
+
+li{
+
+    width:100%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:18px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.92);
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.12);
+
+    transition:.35s;
+
+    animation:taskAppear .4s ease;
+
+}
+
+@keyframes taskAppear{
+
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+li:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:
+    0 18px 35px rgba(0,0,0,.18);
+
+}
+
+/* ===================================================
+   TASK TEXT
+=================================================== */
+
+li span{
+
+    flex:1;
+
+    color:#222;
+
+    font-size:16px;
+
+    font-weight:500;
+
+    word-break:break-word;
+
+    line-height:1.5;
+
+}
+
+/* ===================================================
+   COMPLETED TASK
+=================================================== */
+
+.completed{
+
+    opacity:.75;
+
+}
+
+.completed span{
+
+    text-decoration:line-through;
+
+    color:#777;
+
+}
+
+/* ===================================================
+   ACTION BUTTONS
+=================================================== */
+
+.actions{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-left:15px;
+
+}
+
+/* ===================================================
+   BUTTON COMMON
+=================================================== */
+
+.complete-btn,
+.delete-btn{
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    padding:10px 16px;
+
+    border-radius:12px;
+
+    color:white;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+/* ===================================================
+   COMPLETE BUTTON
+=================================================== */
+
+.complete-btn{
+
+    background:linear-gradient(
+    45deg,
+    #00c853,
+    #43a047);
+
+}
+
+.complete-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 8px 18px rgba(0,200,83,.4);
+
+}
+
+/* ===================================================
+   DELETE BUTTON
+=================================================== */
+
+.delete-btn{
+
+    background:linear-gradient(
+    45deg,
+    #ff1744,
+    #e53935);
+
+}
+
+.delete-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 8px 18px rgba(255,23,68,.4);
+
+}
+
+/* ===================================================
+   BUTTON CLICK EFFECT
+=================================================== */
+
+.complete-btn:active,
+.delete-btn:active{
+
+    transform:scale(.95);
+
+}
+
+/* ===================================================
+   STATS BAR
+=================================================== */
+
+.stats{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+    padding:15px 18px;
+
+    border-radius:15px;
+
+    background:rgba(255,255,255,.18);
+
+    color:#fff;
+
+    font-weight:600;
+
+    backdrop-filter:blur(10px);
+
+}
+
+/* ===================================================
+   EMPTY STATE
+=================================================== */
+
+.empty-message{
+
+    text-align:center;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:500;
+
+    padding:35px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px dashed rgba(255,255,255,.25);
+
+    animation:pulse 2s infinite;
+
+}
+
+@keyframes pulse{
+
+    0%{
+        opacity:.7;
+    }
+
+    50%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:.7;
+    }
+
+}
+
+/* ===================================================
+   CUSTOM SCROLLBAR
+=================================================== */
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#ffffff80;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+/* ==========================================
+   PHASE 3 - PREMIUM FINISH
+========================================== */
+
+/* Floating glow inside card */
+.container{
+    position:relative;
+    overflow:hidden;
+}
+
+.container::before{
+    content:"";
+    position:absolute;
+    top:-120px;
+    left:-120px;
+    width:260px;
+    height:260px;
+    border-radius:50%;
+    background:rgba(255,255,255,.18);
+    filter:blur(70px);
+    pointer-events:none;
+}
+
+.container::after{
+    content:"";
+    position:absolute;
+    bottom:-150px;
+    right:-150px;
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    background:rgba(0,255,255,.12);
+    filter:blur(90px);
+    pointer-events:none;
+}
+
+/* ==========================================
+   TASK CARD BORDER EFFECT
+========================================== */
+
+li{
+    position:relative;
+    overflow:hidden;
+}
+
+li::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:-120%;
+
+    width:60%;
+    height:100%;
+
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.6),
+        transparent
+    );
+
+    transition:.8s;
+
+}
+
+li:hover::before{
+
+    left:140%;
+
+}
+
+/* ==========================================
+   BUTTON SHINE
+========================================== */
+
+.complete-btn,
+.delete-btn,
+.input-box button{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.complete-btn::before,
+.delete-btn::before,
+.input-box button::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:30px;
+    height:220%;
+
+    background:rgba(255,255,255,.45);
+
+    top:-60%;
+
+    left:-60px;
+
+    transform:rotate(25deg);
+
+    transition:.7s;
+
+}
+
+.complete-btn:hover::before,
+.delete-btn:hover::before,
+.input-box button:hover::before{
+
+    left:180%;
+
+}
+
+/* ==========================================
+   INPUT GLOW
+========================================== */
+
+.input-box input{
+
+    box-shadow:
+    inset 0 2px 8px rgba(0,0,0,.08);
+
+}
+
+.input-box input:focus{
+
+    box-shadow:
+    0 0 0 4px rgba(255,255,255,.2),
+    0 0 20px rgba(0,229,255,.6);
+
+}
+
+/* ==========================================
+   TITLE EFFECT
+========================================== */
+
+h1{
+
+    animation:titleFloat 3s ease-in-out infinite;
+
+}
+
+@keyframes titleFloat{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-5px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+
+}
+
+/* ==========================================
+   STATS HOVER
+========================================== */
+
+.stats{
+
+    transition:.35s;
+
+}
+
+.stats:hover{
+
+    transform:translateY(-4px);
+
+    background:rgba(255,255,255,.25);
+
+}
+
+/* ==========================================
+   TASK HOVER
+========================================== */
+
+li:hover{
+
+    transform:translateY(-6px) scale(1.02);
+
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media(max-width:600px){
+
+.container{
+
+padding:22px;
+
+border-radius:20px;
+
+}
+
+h1{
+
+font-size:30px;
+
+}
+
+.input-box{
+
+flex-direction:column;
+
+}
+
+.input-box button{
+
+width:100%;
+
+}
+
+li{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+gap:15px;
+
+}
+
+.actions{
+
+width:100%;
+
+justify-content:flex-end;
+
+}
+
+.stats{
+
+flex-direction:column;
+
+gap:10px;
+
+text-align:center;
+
+}
+
+}
+
+/* ==========================================
+   LARGE SCREEN
+========================================== */
+
+@media(min-width:1200px){
+
+.container{
+
+max-width:620px;
+
+}
+
+}
+
+/* ==========================================
+   SELECTION
+========================================== */
+
+::selection{
+
+background:#00d4ff;
+
+color:white;
+
+}
+
+/* ==========================================
+   SMOOTH TRANSITIONS
+========================================== */
+
+*{
+
+transition:
+background .3s,
+color .3s,
+box-shadow .3s,
+transform .3s;
+
+}
